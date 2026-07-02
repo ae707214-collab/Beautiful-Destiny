@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لأجمل هدووءة ❤️</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Arial, sans-serif;}
+body {background:linear-gradient(135deg, #ffeff5 0%, #ffd6e4 50%, #ffc2d6 100%); min-height:100vh; position:relative; overflow-x:hidden;}
+
+/* قلوب خلفية طائرة طول الوقت */
+.bg-heart {position:absolute; font-size:25px; color:#ff4081; opacity:0.15; animation:floatBg 12s infinite ease-in-out; z-index:0;}
+@keyframes floatBg {
+  0% {transform:translateY(100vh) rotate(0deg); opacity:0;}
+  10% {opacity:0.2;}
+  90% {opacity:0.2;}
+  100% {transform:translateY(-100px) rotate(720deg); opacity:0;}
+}
+
+.container {display:flex; flex-wrap:wrap; min-height:100vh; padding:25px; gap:25px; position:relative; z-index:1;}
+
+.photos {flex:1 1 380px; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-content:center; padding:10px;}
+.photos div {background:#fff; border-radius:22px; box-shadow:0 10px 30px rgba(255,105,180,0.35); min-height:210px; overflow:hidden; transition:transform 0.4s ease;}
+.photos div:hover {transform:scale(1.04) rotate(-1deg);}
+.photos img {width:100%; height:100%; object-fit:cover;}
+
+.msg {flex:1 1 380px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px;}
+.box {background:rgba(255,255,255,0.9); border-radius:28px; padding:45px 35px; text-align:center; max-width:500px; width:100%; box-shadow:0 15px 40px rgba(255,105,180,0.3); border:3px solid rgba(255,182,193,0.6); position:relative; overflow:hidden;}
+.box::before {
+  content:""; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background:radial-gradient(circle, rgba(255,105,180,0.08) 0%, transparent 60%);
+  animation:shimmer 8s infinite ease-in-out;
+}
+@keyframes shimmer {
+  0%,100% {transform:scale(1) rotate(0deg);}
+  50% {transform:scale(1.2) rotate(180deg);}
+}
+
+/* اسمها في الأعلى */
+.her-name {
+  font-size:26px; font-weight:bold; color:#c2185b; margin-bottom:25px; position:relative; z-index:2;
+  text-shadow:0 2px 5px rgba(255,64,129,0.2);
+}
+.her-name span {margin:0 8px; animation:pulse 1.5s infinite ease-in-out;}
+@keyframes pulse {
+  0%,100% {transform:scale(1);}
+  50% {transform:scale(1.3);}
+}
+
+button {background:linear-gradient(135deg, #ff6b9d, #ff4081); color:white; border:none; padding:16px 32px; font-size:19px; font-weight:bold; border-radius:50px; cursor:pointer; transition:all 0.3s ease; box-shadow:0 6px 20px rgba(255,64,129,0.4); position:relative; z-index:2;}
+button:hover {transform:scale(1.08); box-shadow:0 10px 30px rgba(255,64,129,0.5);}
+
+.load {display:none; font-size:22px; color:#ff4081; margin:30px 0; font-family:monospace; min-height:100px; align-items:center; justify-content:center; word-break:break-all; position:relative; z-index:2;}
+
+.letter {display:none; font-size:20px; line-height:2.4; color:#6d2b4f; margin-top:20px; font-weight:500; position:relative; z-index:2; animation:fadeIn 1.5s ease forwards; opacity:0;}
+@keyframes fadeIn {
+  to {opacity:1; transform:translateY(0);}
+}
+.heart-line {margin:15px 0; font-size:22px; letter-spacing:5px;}
+
+audio {position:fixed; bottom:15px; left:15px; opacity:0.8; z-index:999; border-radius:20px;}
+
+@media (max-width:768px) {
+  .container {flex-direction:column-reverse; padding:15px;}
+  .photos {grid-template-columns:1fr 1fr; gap:12px;}
+  .her-name {font-size:22px;}
+  .letter {font-size:18px; line-height:2.2;}
+}
+</style>
+</head>
+<body>
+
+<!-- قلوب خلفية طائرة -->
+<div class="bg-heart" style="left:8%; animation-delay:0s;">❤️</div>
+<div class="bg-heart" style="left:22%; animation-delay:2s;">💕</div>
+<div class="bg-heart" style="left:38%; animation-delay:4s;">💖</div>
+<div class="bg-heart" style="left:55%; animation-delay:1s;">💗</div>
+<div class="bg-heart" style="left:72%; animation-delay:3s;">💞</div>
+<div class="bg-heart" style="left:88%; animation-delay:5s;">💘</div>
+
+<audio id="song" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg"></audio>
+
+
+<div class="container">
+  <div class="photos">
+    <div><img src="pic1.jpeg" alt="حبيبتي"></div>
+    <div><img src="pic2.jpeg" alt="أجمل صورة"></div>
+    <div><img src="pic3.jpeg" alt="قلبي"></div>
+    <div><img src="pic4.jpeg" alt="كل حياتي"></div>
+  </div>
+
+  <div class="msg">
+    <div class="box">
+      <!-- اسمها مع قلوب -->
+      <div class="her-name">
+        <span>💖</span>أجمل هدووءة فى الدنيا<span>💖</span>
+      </div>
+
+      <button id="btn">💌 اضغطى هنا يا روحي 💌</button>
+      <div class="load" id="loadArea"></div>
+
+      <div class="letter" id="finalMsg">
+        <div class="heart-line">💞 💓 💗 💝 💘</div>
+        أنا آسف جداً يا روحي بجد ❤️<br>
+        آسف علشان بعيد ومش بسأل عليكى ، وبعيداً عن أي كلام..<br><br>
+        أنا والله بحبك أووووى أكتر مما تتصورى، وأكتر مما أقدر أعبر عنه ❤️<br>
+         انتى عارفة ان مكانك جوايا محدش ابدا وصله ..<br><br>
+        صدقينى مفيش يوم بيعدى من غير ما تيجى على بالى، وافتح صورك وأكلمها كمان..<br>
+        وأنتى عارفة إيه اللى مخلينى مكسوف منك، بس ثقي في حبي ونيّتي 🥺<br><br>
+        سامحيني يا قلبي.. بحبك جداً جداً ❤️❤️❤️
+        <div class="heart-line">🌹 🤞 💑 💍 🌹</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const song = document.getElementById('song');
+const btn = document.getElementById('btn');
+const loadArea = document.getElementById('loadArea');
+const finalMsg = document.getElementById('finalMsg');
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()💖💕💗💓💞💘💝❤️🔥✨🌟💫🌹🦋🌈";
+
+btn.onclick = function() {
+  song.play().catch(err => console.log("الصوت جاهز:", err));
+  btn.style.display = 'none';
+  loadArea.style.display = 'flex';
+  let time = 30;
+
+  const run = setInterval(() => {
+    let text = "";
+    for(let i=0; i<35; i++) {
+      text += letters[Math.floor(Math.random() * letters.length)];
+    }
+    loadArea.textContent = text;
+    time--;
+    if(time <= 0) {
+      clearInterval(run);
+      loadArea.style.display = 'none';
+      finalMsg.style.display = 'block';
+    }
+  }, 100);
+}
+</script>
+</body>
+</html>
